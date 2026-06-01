@@ -73,6 +73,17 @@ in
         example = [ "bcachefs" ];
       };
 
+      extraPostInstall = lib.mkOption {
+        type = lib.types.lines;
+        description = ''
+          extra shell code to execute once the nixos-installer has successfully installed the system
+        '';
+        default = ":";
+        example = lib.literalExpression ''
+          ''${pkgs.nix}/bin/nix flake archive ''${self} --to "file:///flake-archive"
+        '';
+      };
+
       extraPostVM = lib.mkOption {
         type = lib.types.lines;
         description = ''
